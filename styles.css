@@ -1,0 +1,84 @@
+  :root{
+      --bg: #0b0d10;
+      --bg-soft: #101318;
+      --text: #eef2f7;
+      --muted: #a9b3c7;
+      --acc: #6ee7ff;
+      --acc-2: #9b8cff;
+      --card: rgba(255,255,255,0.06);
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+      --gap: clamp(14px, 2vw, 24px);
+      --max: 1100px;
+      --ring: 0 0 0 2px rgba(255,255,255,0.08);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f8fb;
+        --bg-soft: #ffffff;
+        --text: #0a0c10;
+        --muted: #596275;
+        --card: rgba(10,12,16,0.04);
+        --shadow: 0 12px 30px rgba(13,18,28,0.08), 0 2px 8px rgba(13,18,28,0.06);
+        --ring: 0 0 0 2px rgba(13,18,28,0.05);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background: radial-gradient(1200px 800px at 10% 0%, rgba(110,231,255,0.08), transparent 40%),
+                           radial-gradient(1000px 700px at 90% 0%, rgba(155,140,255,0.08), transparent 40%),
+                           var(--bg);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .wrap{max-width:var(--max); margin-inline:auto; padding: clamp(18px, 4vw, 40px)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:0.4px}
+    .badge{padding:6px 10px; border-radius:999px; background:linear-gradient(135deg, var(--acc), var(--acc-2)); color:#061018; font-weight:700; font-size:12px}
+    .toggle{background:var(--card); border:none; color:var(--text); padding:10px 14px; border-radius:12px; box-shadow:var(--ring); cursor:pointer; backdrop-filter: blur(8px)}
+
+    .hero{display:grid; grid-template-columns: 1.2fr 1fr; gap:var(--gap); align-items:center; margin-top:clamp(8px,2vw,20px)}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr;}}
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; position:relative}
+    .hero .left{padding: clamp(18px, 3.5vw, 36px)}
+    h1{font-size:clamp(28px, 4.5vw, 54px); line-height:1.05; margin:0 0 10px 0}
+    .lead{font-size:clamp(14px, 1.35vw, 18px); color:var(--muted)}
+    .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn{border:none; cursor:pointer; padding:12px 18px; border-radius:14px; font-weight:700}
+    .btn.primary{background:linear-gradient(135deg, var(--acc), var(--acc-2)); color:#0a0c10}
+    .btn.ghost{background:transparent; color:var(--text); box-shadow:var(--ring)}
+
+    .portrait{aspect-ratio: 4/5; width:100%; object-fit:cover; display:block;}
+    .portrait-wrap{position:relative}
+    .glow{position:absolute; inset:auto -10% -10% auto; width:180px; height:180px; filter: blur(50px); background:radial-gradient(closest-side, rgba(110,231,255,0.6), rgba(110,231,255,0)); pointer-events:none}
+
+    .section{margin-top: clamp(28px, 6vw, 64px)}
+    .section h2{font-size:clamp(20px, 3vw, 30px); margin:0 0 8px 0}
+    .section p{color:var(--muted); font-size:clamp(14px, 1.2vw, 17px)}
+
+    /* Gallery */
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:var(--gap)}
+    .tile{position:relative; overflow:hidden; border-radius:18px; background:var(--card); box-shadow:var(--shadow)}
+    .tile img{width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s ease}
+    .tile:hover img{transform: scale(1.06)}
+    .span-6{grid-column: span 6}
+    .span-4{grid-column: span 4}
+    .span-3{grid-column: span 3}
+    .span-8{grid-column: span 8}
+    @media (max-width: 900px){
+      .grid{grid-template-columns: repeat(6, 1fr)}
+      .span-6{grid-column: span 6}
+      .span-4{grid-column: span 6}
+      .span-3{grid-column: span 3}
+      .span-8{grid-column: span 6}
+    }
+
+    /* Prose */
+    .prose{background:var(--bg-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding: clamp(18px, 3.5vw, 36px)}
+    .prose p{margin: 0 0 12px 0}
+    .quote{border-left:4px solid var(--acc); padding-left:12px; color:var(--text); font-weight:600}
+
+    footer{margin: 60px 0 20px; color:var(--muted); text-align:center; font-size:13px}
+    a{color:inherit}
+    .hidden{display:none}

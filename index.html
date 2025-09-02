@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porsche – Birthday Showcase</title>
+  <meta name="description" content="Clean, responsive photo showcase with an encouraging lesson and prayer for the journey as a web developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* UX improvements for image loading */
+    img.is-loading { filter: blur(6px) grayscale(.25); transition: filter .35s ease; }
+    img.fallback { object-fit: cover; background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <span class="badge">vBirth</span>
+        <span>Porsche • Web Dev</span>
+      </div>
+      <button class="toggle" id="modeBtn" aria-label="Toggle theme">Toggle theme</button>
+    </header>
+
+    <section class="hero">
+      <div class="card left">
+        <!-- Birthday banner: visible, accessible, and self-contained -->
+        <div class="birthday" role="status" aria-live="polite" style="font-weight:800; color:#e91e63; margin-bottom:12px; font-size:1.05rem;">
+          🎉 <h2>HAPPY BIRTHDAY TO ME </h2> 🎂🎉
+        </div>
+        <h1>Leveling Up, One Clean Commit at a Time</h1>
+        <p class="lead">A focused, minimal showcase for photos and a message to Tech guys out there. No noise. Just growth.</p>
+        <div class="cta">
+          <a class="btn primary" href="#lesson">what I Learnt</a>
+          <a class="btn ghost" href="#prayer">For the journey</a>
+        </div>
+      </div>
+      <div class="card portrait-wrap">
+        <!-- Replace src with your portrait URL or local file e.g. images/me.jpg -->
+        <img class="portrait" src="My portrait.jpg" alt="My portrait" />
+        <div class="glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Responsive Photo Grid: Replace each src with your images -->
+    <section class="section" id="photos">
+      <h2>Photos</h2>
+      <p class="lead">PICTURES DESCRIBES ME BETTER.</p>
+      <div class="grid" style="margin-top:12px">
+        <figure class="tile span-6"><img src="Photo1.jpg" alt="Photo 1"></figure>
+        <figure class="tile span-8"><img src="Photo 2.jpg" alt="Photo 2"></figure>
+        <figure class="tile span-3"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop" alt="Photo 3"></figure>
+        <figure class="tile span-8"><img src="Photo 4.jpg" alt="Photo 4"></figure>
+        <figure class="tile span-4"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Photo 5"></figure>
+        <figure class="tile span-4"><img src="Photo 6.jpg" alt="Photo 6"></figure>
+        <figure class="tile span-8"><img src="web development.jpeg" alt="Photo 7"></figure>
+        <figure class="tile span-4"><img src="photo 8.jpg" alt="Photo 8"></figure>
+      </div>
+    </section>
+
+    <!-- Encouraging Lesson -->
+    <section class="section" id="lesson">
+      <div class="prose">
+        <p class="quote">“Ship tiny. Learn loudly. Repeat.”</p>
+        <p>I started by copying layouts line-by-line. No magic. Just reps. The unlock came when I stopped waiting to feel ready. I shipped small features daily and deleted a lot. That cycle compounded.</p>
+        <p>Focus beats hype. Pick one stack for 90 days and go deep. Build five micro‑projects that each teach one concept: a11y nav, auth flow, forms, file upload, charts. Document each win in a README like you’re teaching your past self.</p>
+        <p>Guardrails I wish I had sooner:</p>
+        <ul>
+          <li>Write <code>README.md</code> before code. Scope stays honest.</li>
+          <li>Design in the browser. Real constraints, fewer fantasies.</li>
+          <li>Automate the boring: formatters, linters, scripts.</li>
+          <li>Touch production early. Deploy hello‑world on day one.</li>
+          <li>Ask better questions: “What’s the smallest testable slice?”</li>
+        </ul>
+        <p>Your taste will outpace your skill for a while. Keep building until they match. When stuck, reduce scope, then reduce again. Progress is binary: shipped or not.</p>
+      </div>
+    </section>
+
+    <!-- Prayer -->
+    <section class="section" id="prayer">
+      <div class="prose">
+        <h2>Quick one for the Journey</h2>
+        <p>God, order my steps in truth. Guard my mind from noise and my hands from haste. Give me patience to learn, courage to ship, and humility to refactor. Bless the work so it serves people with clarity and care. Amen.</p>
+      </div>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> Porsche. Built clean.</small>
+    </footer>
+  </div>
+
+  <!-- Image loading helper: lazy-load, async decode, and graceful fallback -->
+  <script>
+    (function () {
+      const placeholder = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="%23f3f4f6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%239ca3af" font-family="Arial, Helvetica, sans-serif" font-size="28">Image unavailable</text></svg>';
+
+      document.querySelectorAll('img').forEach(img => {
+        // apply lazy loading and async decoding where not set
+        if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+        if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+
+        // show subtle blur while loading
+        img.classList.add('is-loading');
+        // remove loading state when loaded
+        img.addEventListener('load', () => img.classList.remove('is-loading'));
+
+        // graceful fallback for broken images
+        img.addEventListener('error', () => {
+          if (img.src !== placeholder) {
+            img.classList.remove('is-loading');
+            img.classList.add('fallback');
+            img.src = placeholder;
+            img.alt = img.alt || 'Image unavailable';
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+    
+</body>
+</html>
